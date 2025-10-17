@@ -1,0 +1,113 @@
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top left, #1a0e07 0%, #0a0603 80%);
+  color: #f5e8c7;
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+
+app-nav-bar {
+  display: block;
+  background: linear-gradient(90deg, #3b2415, #1f1209);
+  color: #d4af37;
+  text-align: center;
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-bottom: 1px solid rgba(212,175,55,0.3);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 32px;
+  justify-items: center;
+  margin-top: 40px;
+  padding: 0 40px;
+}
+
+
+.card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(27,15,10,0.95), rgba(10,6,3,0.9));
+  border: 1px solid rgba(212,175,55,0.4);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(255, 215, 100, 0.1), transparent 70%);
+  transform: rotate(25deg);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  border-color: #d4af37;
+  box-shadow: 0 12px 40px rgba(212,175,55,0.4);
+}
+
+
+.userId, .id {
+  font-size: 0.85rem;
+  color: #caa85c;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: #f7d794;
+  margin: 12px 0;
+  border-bottom: 1px solid rgba(213,175,80,0.3);
+  padding-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.body {
+  font-size: 0.95rem;
+  color: #f1e6c4;
+  line-height: 1.6;
+}
+
+
+.card {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.6s ease forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

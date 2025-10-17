@@ -1,0 +1,21 @@
+<header>
+  <span>RUTAS</span>
+  <nav>
+    <a (click)="redirectToHome()">Home</a>
+    <a (click)="redirectToPost()">posts</a>
+    <button
+      *ngIf="!getAuth().obtenerEstado()"
+      (click)="login()"
+      style="background: #28a745; color: white; border: none; padding: 0.5rem 1rem"
+    >
+      Login
+    </button>
+    <button
+      *ngIf="getAuth().obtenerEstado()"
+      (click)="logout()"
+      style="background: #dc3545; color: white; border: none; padding: 0.5rem 1rem"
+    >
+      Logout
+    </button>
+  </nav>
+</header>

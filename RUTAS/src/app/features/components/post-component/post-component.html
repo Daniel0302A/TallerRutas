@@ -1,0 +1,9 @@
+<app-nav-bar></app-nav-bar>
+<div class="cards">
+    <div class="card" *ngFor="let post of posts">
+        <div class="userId">{{post.userId}}</div>
+        <div class="id">{{post.id}}</div>
+        <div class="title">{{post.title}}</div>
+        <div class="body">{{post.body}}</div>
+    </div>
+</div>
